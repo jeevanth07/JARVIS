@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Sign in · JARVIS{% endblock %}
+{% block body %}
+<main class="auth-shell">
+  <section class="auth-brand">
+    <div class="orb"><span></span></div>
+    <div class="eyebrow">PERSONAL INTELLIGENCE</div>
+    <h1>Meet <span>JARVIS</span></h1>
+    <p>Your intelligent assistant for ideas, learning, coding and everyday questions.</p>
+    <div class="auth-foot">THINK CLEARER. BUILD FASTER.</div>
+  </section>
+  <section class="auth-panel">
+    <div class="auth-card">
+      <div class="mini-brand"><span class="mini-orb"></span> JARVIS <small>AI</small></div>
+      <div class="eyebrow">WELCOME BACK</div>
+      <h2>Sign in to continue</h2>
+      <p class="muted">Your assistant is ready when you are.</p>
+      <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+        <label>Email address</label>
+        <input name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        <label>Password</label>
+        <input name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+        <button class="primary-btn" type="submit">Sign in <span>→</span></button>
+      </form>
+      <p class="switch-auth">New to JARVIS? <a href="{{ url_for('register') }}">Create an account</a></p>
+    </div>
+  </section>
+</main>
+{% endblock %}

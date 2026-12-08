@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Create account · JARVIS{% endblock %}
+{% block body %}
+<main class="auth-shell">
+  <section class="auth-brand">
+    <div class="orb"><span></span></div>
+    <div class="eyebrow">PERSONAL INTELLIGENCE</div>
+    <h1>Start with <span>JARVIS</span></h1>
+    <p>A focused space for questions, ideas and conversations that matter.</p>
+    <div class="auth-foot">YOUR AI. YOUR WORKSPACE.</div>
+  </section>
+  <section class="auth-panel">
+    <div class="auth-card">
+      <div class="mini-brand"><span class="mini-orb"></span> JARVIS <small>AI</small></div>
+      <div class="eyebrow">GET STARTED</div>
+      <h2>Create your account</h2>
+      <p class="muted">It only takes a moment.</p>
+      <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token_value }}">
+        <label>Your name</label>
+        <input name="name" type="text" placeholder="Your name" maxlength="80" autocomplete="name" required>
+        <label>Email address</label>
+        <input name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        <label>Password</label>
+        <input name="password" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required>
+        <button class="primary-btn" type="submit">Create account <span>→</span></button>
+      </form>
+      <p class="switch-auth">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+    </div>
+  </section>
+</main>
+{% endblock %}

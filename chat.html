@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}JARVIS · Your AI assistant{% endblock %}
+{% block body %}
+<div class="app-shell" id="app" data-user="{{ user.name }}">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="{{ url_for('chat') }}"><span class="brand-orb"></span><span>JARVIS<small>PERSONAL AI</small></span></a>
+    <button class="new-chat" id="new-chat"><span>＋</span> New conversation</button>
+    <div class="side-label">RECENT CONVERSATIONS</div>
+    <div class="history" id="history">
+      {% for c in conversations %}
+      <button class="history-item" data-id="{{ c.id }}" title="{{ c.title }}"><span>◌</span><em>{{ c.title }}</em><b class="delete-chat" data-delete="{{ c.id }}" title="Delete">×</b></button>
+      {% else %}
+      <div class="empty-history">Your conversations will appear here.</div>
+      {% endfor %}
+    </div>
+    <div class="sidebar-bottom">
+      <div class="user-chip"><div class="avatar">{{ user.name[:1]|upper }}</div><div><strong>{{ user.name }}</strong><small>Personal workspace</small></div></div>
+      <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token_value }}"><button class="logout" type="submit">↗ Sign out</button></form>
+    </div>
+  </aside>
+  <main class="main-panel">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobile-menu">☰</button>
+      <div class="top-title"><span class="status-dot"></span> JARVIS <small>AI ASSISTANT</small></div>
+      <div class="top-right"><span class="online-pill">● READY</span></div>
+    </header>
+    <section class="chat-stage" id="chat-stage">
+      <div class="welcome" id="welcome">
+        <div class="welcome-orb"><span></span></div>
+        <div class="eyebrow">YOUR PERSONAL AI ASSISTANT</div>
+        <h1>Good to see you, {{ user.name.split(' ')[0] }}.</h1>
+        <p>I'm JARVIS. What would you like to work on today?</p>
+        <div class="suggestions">
+          <button data-prompt="Explain Python object-oriented programming with a simple example."><span>⌘</span><strong>Learn something</strong><small>Explain a concept simply</small></button>
+          <button data-prompt="Help me debug this code: "><span>⌁</span><strong>Debug code</strong><small>Find and fix an issue</small></button>
+          <button data-prompt="Help me prepare for a technical interview."><span>◎</span><strong>Prepare for interviews</strong><small>Practice technical questions</small></button>
+          <button data-prompt="Help me plan my tasks for today."><span>◷</span><strong>Plan my day</strong><small>Organise your priorities</small></button>
+        </div>
+      </div>
+      <div class="messages" id="messages" hidden></div>
+    </section>
+    <footer class="composer-wrap">
+      <form class="composer" id="composer">
+        <textarea id="prompt" rows="1" maxlength="4000" placeholder="Message JARVIS..." aria-label="Message JARVIS"></textarea>
+        <button id="send" type="submit" aria-label="Send message">↑</button>
+      </form>
+      <div class="disclaimer">JARVIS can make mistakes. Verify important information.</div>
+    </footer>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}
