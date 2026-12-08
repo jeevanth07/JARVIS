@@ -52,7 +52,8 @@ class Message(db.Model):
 def login_required(view):
     @wraps(view)
     def wrapped(*args, **kwargs):
-        if "user_id" not in session:
+        if "user_id" not in session or current_user() is None:
+            session.clear()
             if request.path.startswith("/api/"):
                 return jsonify({"error": "Please log in again."}), 401
             return redirect(url_for("login"))
